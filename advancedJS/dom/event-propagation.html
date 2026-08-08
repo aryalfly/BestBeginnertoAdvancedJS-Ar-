@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Propagation Example</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section>
+      <div id="outer">
+        Outer
+        <div id="middle">
+          Middle
+          <div id="inner">Inner</div>
+        </div>
+      </div>
+    </section>
+    <script>
+      const callOuter = (event) => {
+        console.table([
+          {
+            Description: "I am the outer one",
+            Target: event.target,
+            CurrentTarget: event.CurrentTarget,
+          },
+        ]);
+      };
+      const callMiddle = (event) => {
+        console.table([
+          {
+            Description: "I am the middle one",
+            Target: event.target,
+            CurrentTarget: event.CurrentTarget,
+          },
+        ]);
+        // event.stopPropagation();
+      };
+      const callInner = (event) => {
+        console.table([
+          {
+            Description: "I am the inner one",
+            Target: event.target,
+            CurrentTarget: event.CurrentTarget,
+          },
+        ]);
+        // event.stopPropagation();
+      };
+      // document.getElementById("outer").addEventListener("click", callOuter);
+      // document.getElementById("middle").addEventListener("click", callMiddle);
+      // document.getElementById("inner").addEventListener("click", callInner);
+
+      document
+        .getElementById("outer")
+        .addEventListener("click", callOuter, true);
+      document
+        .getElementById("middle")
+        .addEventListener("click", callMiddle, true);
+      document
+        .getElementById("inner")
+        .addEventListener("click", callInner, true);
+    </script>
+  </body>
+</html>

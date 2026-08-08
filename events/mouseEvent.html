@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mouse Event</title>
+    <link rel="stylesheet" href="mouseEvent.css" />
+  </head>
+  <body>
+    <section>
+      <div class="rectangle"></div>
+      <button id="myButton">Click me</button>
+    </section>
+    <script>
+      let myButton = document.getElementById("myButton");
+      let recDiv = document.querySelector(".rectangle");
+      const handleMouseEvents = () => {
+        console.log("click");
+        recDiv.style.backgroundColor = "#f5ee62";
+      };
+      const handleMouseEvents2 = () => {
+        console.log("dblclick");
+        recDiv.classList.add("addTransition");
+      };
+      const handleMouseEvents3 = () => {
+        recDiv.classList.add("addTransition3");
+      };
+      const handleMouseEvents4 = () => {
+        recDiv.classList.add("addTransition4");
+      };
+      const handleMouseEvents5 = () => {
+        recDiv.classList.add("addTransition5");
+      };
+      const handleMouseEvents6 = () => {
+        recDiv.classList.add("addTransition6");
+      };
+      myButton.addEventListener("click", handleMouseEvents);
+      myButton.addEventListener("dblclick", handleMouseEvents2);
+      myButton.addEventListener("mouseover", handleMouseEvents3);
+      myButton.addEventListener("mouseout", handleMouseEvents4);
+      myButton.addEventListener("mousedown", handleMouseEvents5);
+      myButton.addEventListener("mouseup", handleMouseEvents6);
+      //   myButton.addEventListener("click", (e) => {
+      //     handleMouseEvents(e.target);
+      //   });
+    </script>
+  </body>
+</html>

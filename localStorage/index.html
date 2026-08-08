@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Storage</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div>
+      <button id="addBtn">Add Data to localStorage</button>
+      <button id="getBtn">Get Data from localStorage</button>
+      <button id="removeBtn">Delete Data from localStorage</button>
+    </div>
+    <script>
+      const studentBioData = {
+        firstName: "Aryal",
+        lastName: "Ramesh",
+        age: 26,
+        gender: "male",
+        grade: "B+",
+        course: ["FOSP", "C", "C++"],
+        Address: {
+          street: "123 Main Get",
+          City: "Kirtipur",
+          ZipCode: 1234,
+        },
+        college: "Acme",
+      };
+
+      const addTodoList = () => {
+        //localStorage.setItem("objectData", studentBioData);
+        localStorage.setItem("objectData", JSON.stringify(studentBioData));
+      };
+      const getTodoList = () => {
+        const retrievedStudentData = JSON.parse(
+          localStorage.getItem("objectData"),
+        );
+        console.log(retrievedStudentData);
+      };
+
+      const removeTodoList = () => {
+        const removedData = localStorage.removeItem("objectData");
+        console.log("Data after removal:", removedData);
+      };
+
+      document.getElementById("addBtn").addEventListener("click", () => {
+        addTodoList();
+      });
+      document.getElementById("getBtn").addEventListener("click", () => {
+        getTodoList();
+      });
+      document.getElementById("removeBtn").addEventListener("click", () => {
+        removeTodoList();
+      });
+    </script>
+  </body>
+</html>

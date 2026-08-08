@@ -1,0 +1,21 @@
+section {
+  padding: 30px;
+}
+
+#outer {
+  background: lightblue;
+  border: 2px solid black;
+  padding: 30px;
+}
+
+#middle {
+  background: lightgreen;
+  border: 2px solid black;
+  padding: 30px;
+}
+
+#inner {
+  background: lightcoral;
+  border: 2px solid black;
+  padding: 30px;
+}

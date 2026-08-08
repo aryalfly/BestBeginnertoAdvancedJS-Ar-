@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <h1>Inline Event</h1>
+    <button onclick="alert('Welcome')">Greeting</button>
+    <button ondblclick="alert('Click double than i am there')">
+      Greeting Again
+    </button>
+    <button onmouseover="alert('Welcome Again')">Aryal</button>
+    <h1>Dom Event Handler</h1>
+    <button id="myBtn">Greeting</button>
+    <button id="myBtn1">Greeting Again</button>
+    <button id="myBtn2">Greeting Again Again</button>
+    <h1>addEventListener Event Handler</h1>
+    <button id="myBtn3">Greeting</button>
+    <button id="myBtn4">Greeting Again</button>
+    <button id="myBtn5">Greeting Again Again</button>
+
+    <script>
+      document.getElementById("myBtn").onclick = () => {
+        alert("welcome");
+      };
+      document.getElementById("myBtn1").onclick = function () {
+        alert("welcome again");
+      };
+      document.getElementById("myBtn2").onmouseover = function () {
+        alert("welcome again");
+      };
+      document.getElementById("myBtn3").addEventListener("click", function () {
+        alert("Ar");
+      });
+      document.getElementById("myBtn4").addEventListener("click", () => {
+        alert("Ar");
+      });
+      document.getElementById("myBtn5").addEventListener("mouseover", () => {
+        alert("Ar");
+      });
+    </script>
+  </body>
+</html>

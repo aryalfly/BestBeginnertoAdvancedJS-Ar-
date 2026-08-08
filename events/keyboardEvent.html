@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>keyboardEvent</title>
+    <link rel="stylesheet" href="keyboardEvent.css" />
+  </head>
+  <body>
+    <div>
+      <input type="text" id="myInput" placeholder="Type Something....." />
+      <div class="output">
+        <p class="keyPressed">Key pressed:</p>
+        <p class="keyCode">Key code:</p>
+        <p class="charCode">Char CodeAt:</p>
+        <p class="eventType">Event type:</p>
+      </div>
+    </div>
+    <script>
+      const handleKeyPressed = (event) => {
+        console.log(event);
+        console.log("Key pressed:", event.key);
+        console.log("Key code:", event.code);
+        console.log("Event type:", event.type);
+        document.querySelector(".keyPressed").textContent =
+          `key pressed:${event.key}`;
+        document.querySelector(".keyCode").textContent =
+          `key Code:${event.code}`;
+        document.querySelector(".charCode").textContent =
+          `Char Code:${event.key.charCodeAt(0)}`;
+        document.querySelector(".eventType").textContent =
+          `Event Type:${event.type}`;
+      };
+      var myInput = document.getElementById("myInput");
+      //   myInput.addEventListener("keydown", handleKeyPressed);
+      myInput.addEventListener("keyup", handleKeyPressed);
+    </script>
+  </body>
+</html>

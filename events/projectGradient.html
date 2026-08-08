@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Gradient</title>
+    <link rel="stylesheet" href="projrctGradient.css" />
+  </head>
+  <body>
+    <section>
+      <div>
+        <button id="myButton">"#004773"</button>
+        <button id="myButton2">"#54d542"</button>
+      </div>
+      <h2>Copy Your Code Here..</h2>
+      <div class="copyCode">
+        background-image: linear-gradient(to right,#004773,#54d542)"
+      </div>
+    </section>
+    <script>
+      let Btn1 = document.getElementById("myButton");
+      let Btn2 = document.getElementById("myButton2");
+      let copyDiv = document.querySelector(".copyCode");
+      let rgb1 = "#004773";
+      let rgb2 = "#54d542";
+
+      const myHexaValues = () => {
+        let myHexaValues = "0123456789abcdef";
+        let colors = "#";
+        for (let i = 0; i < 6; i++) {
+          colors = colors + myHexaValues[Math.floor(Math.random() * 16)];
+        }
+        return colors;
+      };
+
+      const handleButton1 = () => {
+        rgb1 = myHexaValues();
+        console.log(rgb1);
+        Btn1.innerText = rgb1;
+        document.body.style.backgroundImage = `linear-gradient(to right,${rgb1},${rgb2})`;
+        copyDiv.innerHTML = `background-image : linear-gradient(to right, ${rgb1},${rgb2})`;
+      };
+      const handleButton2 = () => {
+        rgb2 = myHexaValues();
+        console.log(rgb2);
+        Btn2.innerText = rgb2;
+        document.body.style.backgroundImage = `linear-gradient(to right,${rgb1},${rgb2})`;
+        copyDiv.innerHTML = `background-image : linear-gradient(to right, ${rgb1},${rgb2})`;
+      };
+
+      Btn1.addEventListener("click", handleButton1);
+      Btn2.addEventListener("click", handleButton2);
+
+      copyDiv.addEventListener("click", () => {
+        navigator.clipboard.writeText(copyDiv.innerText);
+      });
+    </script>
+  </body>
+</html>

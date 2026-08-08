@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #088a7f, #0cac96);
+  font-family: "Poppins", sans-serif;
+}
+section {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+#myInput {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  margin-bottom: 25px;
+  transition: 0.3s ease;
+}
+
+#myInput:focus {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+  transform: scale(1.02);
+}
+
+/* Output Box */
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.output p {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.output p:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (max-width: 600px) {
+  section {
+    width: 95%;
+    padding: 20px;
+  }
+
+  #myInput {
+    font-size: 15px;
+  }
+
+  .output p {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Periodic Table</title>
+    <link rel="stylesheet" href="project.css" />
+  </head>
+  <body>
+    <h1>Event Delegation - Periodic Table</h1>
+    <section class="mainBody"></section>
+    <script>
+      function initializePeriodicTable() {
+        const mainBody = document.querySelector(".mainBody");
+
+        for (let i = 1; i <= 50; i++) {
+          const element = document.createElement("div");
+          element.innerText = i;
+          mainBody.append(element);
+        }
+        mainBody.addEventListener("click", (e) => {
+          alert(e.target.innerText);
+        });
+      }
+      initializePeriodicTable();
+    </script>
+  </body>
+</html>

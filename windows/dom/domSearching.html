@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>domSearching</title>
+  </head>
+  <body>
+    <div>
+      <h1 id="heading">DOM API</h1>
+      <ul class="list-of-nodes">
+        <li>1 node</li>
+        <li>2 node</li>
+        <li>3 node</li>
+        <li>4 node</li>
+        <li style="display: none">5 node</li>
+      </ul>
+    </div>
+    <div>
+      <h1>DOM API 2</h1>
+      <input type="text" />
+      <button>Click Me</button>
+      <div class="value"></div>
+    </div>
+    <script>
+      // let findElementById = document.getElementById("heading");
+      // const findElementByClassName =
+      //   document.getElementsByClassName("list-of-nodes");
+      // const getElementsByTagName = document.getElementsByTagName("li");
+      // console.log(getElementsByTagName);
+
+      // const findElementByQuerySelector = document.querySelector("#heading");
+      // console.log((findElementByQuerySelector.innerText = "World Best JS"));
+
+      const findElementByQuerySelectorAll = document.querySelectorAll("li");
+      console.log(findElementByQuerySelectorAll);
+      findElementByQuerySelectorAll.forEach((curElem) => console.log(curElem));
+      // console.log(findElementById.innerHTML);
+      // console.log(findElementById.innerText);
+      // console.log(findElementById.textContent);
+      // console.log(findElementByClassName);
+      // console.log(...findElementByClassName);
+      // for (let elem of findElementByClassName) {
+      //   console.log(elem.innerHTML);
+      //   console.log(elem.innerText);
+      //   console.log(elem.textContent);
+      // }
+      // for (let name of getElementsByTagName) {
+      //   console.log(name);
+      // }
+    </script>
+  </body>
+</html>

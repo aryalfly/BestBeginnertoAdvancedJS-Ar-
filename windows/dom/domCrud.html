@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>domCrud</title>
+    <link rel="stylesheet" href="domCrud.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Simple DOM Todo App</h1>
+      <div class="input-area">
+        <input type="text" id="inputfield" placeholder="Enter a task..." />
+        <button class="btn">Add</button>
+      </div>
+      <div class="todoListsElem"></div>
+    </div>
+    <script>
+      let inputElem = document.getElementById("inputfield");
+      let clickBtn = document.querySelector(".btn");
+      let todoElem = document.querySelector(".todoListsElem");
+      // let todoFirst = document.getElementById("todofirst");
+      const addTodo = () => {
+        console.log(inputElem.value);
+        // todoFirst.textContent = inputElem.value;
+        let pElem = document.createElement("p");
+        pElem.textContent = inputElem.value;
+        console.log(pElem);
+        todoElem.append(pElem);
+        inputElem.value = "";
+      };
+      clickBtn.addEventListener("click", () => {
+        addTodo();
+      });
+      todoElem.addEventListener("click", (event) => {
+        console.log(event.target);
+        let currentElem = event.target;
+        currentElem.remove();
+      });
+    </script>
+  </body>
+</html>

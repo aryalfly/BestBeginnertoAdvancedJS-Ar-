@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>call stack</title>
+  </head>
+  <body>
+    <script>
+      function firstFunction() {
+        console.log("First function");
+        secondFunction();
+      }
+      function secondFunction() {
+        console.log("Second Function");
+        setTimeout(() => {
+          console.log("SecondFunction is starting");
+        }, 2000);
+        thirdFunction();
+      }
+      function thirdFunction() {
+        console.log("Third Function");
+      }
+      firstFunction();
+    </script>
+  </body>
+</html>
